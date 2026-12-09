@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { NavLink, Outlet, ScrollRestoration } from 'react-router-dom';
 import { Icon } from '@/components/Icon';
 import { Button } from '@/components/Button';
-import { useAuth, useUser } from '@/lib/auth';
+import { useAuth, useIsAdmin, useUser } from '@/lib/auth';
 import { tools } from './registry';
 import './shell.css';
 
 export function Shell() {
   const user = useUser();
   const { signOut } = useAuth();
+  const admin = useIsAdmin();
   const [open, setOpen] = useState(false);
 
   const initials = (user.displayName ?? user.email ?? '?')
@@ -54,6 +55,11 @@ export function Shell() {
           <NavLink to="/suggestions" className="shell__link">
             <Icon name="bulb" /> Suggestions
           </NavLink>
+          {admin && (
+            <NavLink to="/team" className="shell__link">
+              <Icon name="users" /> Team access
+            </NavLink>
+          )}
         </nav>
         <div className="shell__user">
           {user.photoURL ? (

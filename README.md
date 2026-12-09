@@ -1,6 +1,6 @@
 # Aimex Design Tools
 
-Internal AIMEX Studio platform for producing client deliverables. Team members sign in with their `@aimexstudio.co.za` Google account. New tools are added to the platform over time.
+Internal AIMEX Studio platform for producing client deliverables. Team members sign in with Google, and only people on the team list can get in: admins add and remove them on the **Team access** page. New tools are added to the platform over time, and the team suggests and votes on them on the **Suggestions** page.
 
 **Tool 1: PDF Flipbooks.** Upload a PDF. It is converted to a page-turning flipbook in the browser, and you get embed code for any client website (GoHighLevel included).
 
@@ -50,6 +50,14 @@ firestore.rules   team-only access
 storage.rules     public read for flipbooks/**, team-only writes with type/size limits
 cors.json         bucket CORS (the viewer fetches book.json cross-origin)
 ```
+
+## Access control
+
+- **Team list:** Firestore `members/{email}` (`role: admin | member`, `active`). `firestore.rules` and `storage.rules` check it on **every request**, so removing someone ends their access immediately, even in an open tab.
+- **Owners** (`gerald@aimexstudio.co.za`) are permanent admins: hard-coded in `isOwner()` in both rules files and in `VITE_OWNER_EMAILS`. Keep all three in step. An owner's own record is created on first sign-in.
+- **Admins** add, remove and change the role of anyone except themselves and the owner, and set the status of suggestions.
+- Outside addresses (e.g. a freelancer's Gmail) can be added, with an explicit confirmation.
+- `storage.rules` reads the team list through `firestore.get()`. On the first deploy the Firebase CLI asks to let Storage read Firestore: answer **Yes**.
 
 ## Local development
 

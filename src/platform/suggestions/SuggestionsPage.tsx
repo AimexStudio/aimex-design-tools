@@ -4,12 +4,11 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { Field } from '@/components/Field';
 import { Icon } from '@/components/Icon';
 import { useToast } from '@/components/Toast';
-import { useUser } from '@/lib/auth';
+import { useIsAdmin, useUser } from '@/lib/auth';
 import { formatDate } from '@/lib/format';
 import {
   addSuggestion,
   deleteSuggestion,
-  isAdmin,
   LIMITS,
   OPEN_STATUSES,
   setStatus,
@@ -27,7 +26,7 @@ type View = 'open' | 'closed';
 
 export function SuggestionsPage() {
   const user = useUser();
-  const admin = isAdmin(user);
+  const admin = useIsAdmin();
   const toast = useToast();
   const [state, setState] = useState<Load>({ status: 'loading' });
   const [view, setView] = useState<View>('open');

@@ -4,15 +4,54 @@ rules_version = '2';
 // The public viewer never touches Firestore: it reads a manifest from Storage.
 service cloud.firestore {
   match /databases/{database}/documents {
+    // ---- Access: the team list (members/{email}) -------------------------------------------------
+    // Only people on the list can use the platform. Checked on every request, so removing someone
+    // takes effect immediately. Owners are permanent admins so the platform can never be locked.
+    // Keep OWNER emails in step with storage.rules and VITE_OWNER_EMAILS.
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+    function isOwner() {
+      return signedIn() && myEmail() in ['gerald@aimexstudio.co.za'];
+    }
+    function memberPath() {
+      return /databases/$(database)/documents/members/$(myEmail());
+    }
     function isTeam() {
-      return request.auth != null
-        && request.auth.token.email_verified == true
-        && request.auth.token.email.matches('^[^@]+@aimexstudio[.]co[.]za$');
+      return isOwner() || (signedIn() && exists(memberPath()) && get(memberPath()).data.active == true);
+    }
+    function isAdmin() {
+      return isOwner() || (isTeam() && get(memberPath()).data.role == 'admin');
     }
 
-    // Can set a suggestion's status. Keep in step with VITE_ADMIN_EMAILS.
-    function isAdmin() {
-      return isTeam() && request.auth.token.email in ['gerald@aimexstudio.co.za'];
+    match /members/{email} {
+      // You can always read your own record (the app checks it at sign-in); admins read everyone.
+      allow read: if (signedIn() && email == myEmail()) || isAdmin();
+
+      // Admins add people. Owners create their own record on first sign-in.
+      allow create: if (isAdmin() || (isOwner() && email == myEmail()))
+        && email == email.lower()
+        && request.resource.data.keys().hasOnly(['role', 'active', 'name', 'photoURL', 'addedBy', 'addedAt', 'lastSignInAt'])
+        && request.resource.data.role in ['admin', 'member']
+        && request.resource.data.active == true
+        && request.resource.data.addedBy.email == myEmail();
+
+      allow update: if
+        // Admins change someone else's role or active flag.
+        (isAdmin() && email != myEmail()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'active'])
+          && request.resource.data.role in ['admin', 'member']
+          && request.resource.data.active is bool)
+        ||
+        // Everyone on the team keeps their own name, photo and last sign-in fresh.
+        (isTeam() && email == myEmail()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'photoURL', 'lastSignInAt']));
+
+      // Admins remove people, but never themselves (so the last admin can't lock everyone out).
+      allow delete: if isAdmin() && email != myEmail();
     }
 
     match /flipbooks/{id} {

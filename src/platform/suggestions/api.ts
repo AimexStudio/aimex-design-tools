@@ -16,7 +16,6 @@ import {
 } from 'firebase/firestore';
 import type { User } from 'firebase/auth';
 import { db } from '@/lib/firebase';
-import { env } from '@/lib/env';
 
 export type SuggestionStatus = 'suggested' | 'planned' | 'building' | 'shipped' | 'declined';
 
@@ -46,10 +45,6 @@ export interface Suggestion {
 export const LIMITS = { title: 120, details: 2000 } as const;
 
 const col = collection(db, 'suggestions');
-
-export function isAdmin(user: User): boolean {
-  return !!user.email && env.adminEmails.includes(user.email.toLowerCase());
-}
 
 export function watchSuggestions(
   onData: (s: Suggestion[]) => void,

@@ -4,10 +4,13 @@ rules_version = '2';
 // Paths contain random 20-character IDs, so they can't be listed or guessed.
 service firebase.storage {
   match /b/{bucket}/o {
+    // Same team list as firestore.rules (members/{email}, active == true). Owners are permanent.
+    // Keep OWNER emails in step with firestore.rules and VITE_OWNER_EMAILS.
     function isTeam() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email.matches('^[^@]+@aimexstudio[.]co[.]za$');
+        && (request.auth.token.email.lower() in ['gerald@aimexstudio.co.za']
+          || firestore.get(/databases/(default)/documents/members/$(request.auth.token.email.lower())).data.active == true);
     }
 
     match /flipbooks/{id}/{rest=**} {

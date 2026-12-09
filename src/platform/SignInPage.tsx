@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useAuth } from '@/lib/auth';
-import { env } from '@/lib/env';
 import { Button } from '@/components/Button';
 import { Wordmark } from './Shell';
 import './signin.css';
@@ -22,7 +21,7 @@ export function SignInPage() {
         <Wordmark />
         <h1 className="signin__title">Sign in to the studio's tools</h1>
         <p className="signin__text">
-          For the AIMEX Studio team. Use your @{env.allowedDomain} Google account.
+          For the AIMEX Studio team. Sign in with the Google account an admin added to the team.
         </p>
         {error && (
           <div className="notice notice--danger" role="alert">
