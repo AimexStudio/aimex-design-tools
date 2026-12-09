@@ -16,4 +16,9 @@ export const env = {
   embedOrigin: read('VITE_EMBED_ORIGIN', 'http://localhost:5174').replace(/\/$/, ''),
   allowedDomain: read('VITE_ALLOWED_EMAIL_DOMAIN', 'aimexstudio.co.za'),
   useEmulators: read('VITE_USE_EMULATORS') === 'true',
+  /** Who can set a suggestion's status. Must match isAdmin() in firestore.rules. */
+  adminEmails: read('VITE_ADMIN_EMAILS', 'gerald@aimexstudio.co.za')
+    .split(',')
+    .map((x) => x.trim().toLowerCase())
+    .filter(Boolean),
 } as const;

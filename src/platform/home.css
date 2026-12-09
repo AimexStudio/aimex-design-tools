@@ -95,3 +95,8 @@
     padding: var(--s-4);
   }
 }
+.home__suggest {
+  margin-top: var(--s-3);
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}

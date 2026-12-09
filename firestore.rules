@@ -10,6 +10,11 @@ service cloud.firestore {
         && request.auth.token.email.matches('^[^@]+@aimexstudio[.]co[.]za$');
     }
 
+    // Can set a suggestion's status. Keep in step with VITE_ADMIN_EMAILS.
+    function isAdmin() {
+      return isTeam() && request.auth.token.email in ['gerald@aimexstudio.co.za'];
+    }
+
     match /flipbooks/{id} {
       allow read: if isTeam();
       allow create: if isTeam()
@@ -28,6 +33,64 @@ service cloud.firestore {
         && request.resource.data.title.size() <= 120
         && request.resource.data.status in ['live', 'unpublished'];
       allow delete: if isTeam();
+    }
+
+    // Tool suggestions from the team.
+    match /suggestions/{id} {
+      function changed() {
+        return request.resource.data.diff(resource.data).affectedKeys();
+      }
+      function me() {
+        return request.auth.uid;
+      }
+
+      allow read: if isTeam();
+
+      // New ideas start as "suggested" with the author's own vote.
+      allow create: if isTeam()
+        && request.resource.data.keys().hasOnly(['title', 'details', 'status', 'statusNote', 'voters', 'voteCount', 'createdBy', 'createdAt', 'updatedAt'])
+        && request.resource.data.createdBy.uid == me()
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 4
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.details is string
+        && request.resource.data.details.size() >= 10
+        && request.resource.data.details.size() <= 2000
+        && request.resource.data.status == 'suggested'
+        && request.resource.data.statusNote == ''
+        && request.resource.data.voters == [me()]
+        && request.resource.data.voteCount == 1;
+
+      allow update: if isTeam() && (
+        // Vote: add your own uid once, count goes up by one.
+        (changed().hasOnly(['voters', 'voteCount'])
+          && !(me() in resource.data.voters)
+          && request.resource.data.voters.toSet() == resource.data.voters.toSet().union([me()].toSet())
+          && request.resource.data.voteCount == resource.data.voteCount + 1)
+        ||
+        // Unvote: remove your own uid, count goes down by one.
+        (changed().hasOnly(['voters', 'voteCount'])
+          && me() in resource.data.voters
+          && request.resource.data.voters.toSet() == resource.data.voters.toSet().difference([me()].toSet())
+          && request.resource.data.voteCount == resource.data.voteCount - 1)
+        ||
+        // Author edits their own wording.
+        (changed().hasOnly(['title', 'details', 'updatedAt'])
+          && resource.data.createdBy.uid == me()
+          && request.resource.data.title.size() >= 4
+          && request.resource.data.title.size() <= 120
+          && request.resource.data.details.size() >= 10
+          && request.resource.data.details.size() <= 2000)
+        ||
+        // Admin moves the idea along.
+        (changed().hasOnly(['status', 'statusNote', 'updatedAt'])
+          && isAdmin()
+          && request.resource.data.status in ['suggested', 'planned', 'building', 'shipped', 'declined']
+          && request.resource.data.statusNote is string
+          && request.resource.data.statusNote.size() <= 280)
+      );
+
+      allow delete: if isTeam() && (resource.data.createdBy.uid == me() || isAdmin());
     }
 
     // Default deny for anything not matched above (new tools add their own blocks).

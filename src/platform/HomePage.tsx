@@ -35,6 +35,9 @@ export function HomePage() {
             </li>
           ))}
         </ul>
+        <p className="home__suggest">
+          Missing a tool? <Link to="/suggestions">Suggest one</Link> and see what the team has asked for.
+        </p>
       </section>
 
       <section aria-labelledby="recent-h" className="home__section">

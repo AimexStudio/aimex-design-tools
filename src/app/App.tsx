@@ -5,6 +5,7 @@ import { Shell } from '@/platform/Shell';
 import { HomePage } from '@/platform/HomePage';
 import { NotFound } from '@/platform/NotFound';
 import { SignInPage } from '@/platform/SignInPage';
+import { SuggestionsPage } from '@/platform/suggestions/SuggestionsPage';
 import { tools } from '@/platform/registry';
 
 const router = createBrowserRouter([
@@ -14,6 +15,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       ...tools.map((t) => ({ path: t.path.replace(/^\//, ''), children: t.routes })),
+      { path: 'suggestions', element: <SuggestionsPage /> },
       { path: '*', element: <NotFound /> },
     ],
   },

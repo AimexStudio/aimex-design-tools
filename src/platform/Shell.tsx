@@ -50,6 +50,10 @@ export function Shell() {
               <Icon name={t.icon} /> {t.name}
             </NavLink>
           ))}
+          <p className="shell__section">Team</p>
+          <NavLink to="/suggestions" className="shell__link">
+            <Icon name="bulb" /> Suggestions
+          </NavLink>
         </nav>
         <div className="shell__user">
           {user.photoURL ? (

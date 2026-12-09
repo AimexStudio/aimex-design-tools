@@ -1,11 +1,8 @@
 {
-  "projects": { "default": "TODO-firebase-project-id" },
+  "projects": { "default": "aimex-design-tools" },
   "targets": {
-    "TODO-firebase-project-id": {
-      "hosting": {
-        "app": ["TODO-app-site-id"],
-        "embed": ["TODO-embed-site-id"]
-      }
+    "aimex-design-tools": {
+      "hosting": { "app": ["aimex-design-tools-app"], "embed": ["aimex-design-tools-embed"] }
     }
   }
 }

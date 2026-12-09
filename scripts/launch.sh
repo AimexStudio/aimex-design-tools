@@ -16,8 +16,21 @@ pause() { printf '\n%s\n' "$1"; read -r -p "Press Enter when done... " _; }
 
 cd "$(dirname "$0")/.."
 
+# The Firebase CLI reads .firebaserc before every command, so point it at the real project first.
+cat > .firebaserc <<RC
+{
+  "projects": { "default": "$PROJECT" },
+  "targets": {
+    "$PROJECT": {
+      "hosting": { "app": ["$APP_SITE"], "embed": ["$EMBED_SITE"] }
+    }
+  }
+}
+RC
+echo ".firebaserc written."
+
 say "1/10  Firebase sign-in (use info@aimexstudio.co.za)"
-$FB login --reauth=false || $FB login
+$FB login
 
 say "2/10  Project: $PROJECT"
 if $FB projects:list --json | grep -q "\"projectId\": \"$PROJECT\""; then
@@ -29,6 +42,23 @@ fi
 say "3/10  Billing (Blaze plan) — console step"
 pause "Open https://console.firebase.google.com/project/$PROJECT/usage/details
 Click 'Modify plan' -> Blaze -> choose the AIMEX billing account."
+
+say "4/10  Enable Google Cloud APIs (gcloud, sign in as info@aimexstudio.co.za if asked)"
+ACTIVE=$(gcloud auth list --filter=status:ACTIVE --format="value(account)" 2>/dev/null || true)
+if [ "$ACTIVE" != "info@aimexstudio.co.za" ]; then
+  gcloud auth login info@aimexstudio.co.za
+fi
+gcloud services enable \
+  firestore.googleapis.com \
+  firebasestorage.googleapis.com \
+  storage.googleapis.com \
+  identitytoolkit.googleapis.com \
+  securetoken.googleapis.com \
+  firebasehosting.googleapis.com \
+  firebaserules.googleapis.com \
+  --project "$PROJECT"
+echo "APIs enabled. Waiting 30s for them to propagate..."
+sleep 30
 
 say "4/10  Firestore database ($REGION)"
 if $FB firestore:databases:list --project "$PROJECT" 2>/dev/null | grep -q "(default)"; then
@@ -52,17 +82,6 @@ for SITE in "$APP_SITE" "$EMBED_SITE"; do
     $FB hosting:sites:create "$SITE" --project "$PROJECT"
   fi
 done
-cat > .firebaserc <<RC
-{
-  "projects": { "default": "$PROJECT" },
-  "targets": {
-    "$PROJECT": {
-      "hosting": { "app": ["$APP_SITE"], "embed": ["$EMBED_SITE"] }
-    }
-  }
-}
-RC
-echo ".firebaserc written."
 
 say "7/10  Web app config -> .env (values are not printed)"
 APP_ID=$($FB apps:list WEB --project "$PROJECT" --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s).result||[];const a=r.find(x=>x.displayName==="Aimex Design Tools");process.stdout.write(a?a.appId:"")})')
@@ -92,7 +111,6 @@ let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
 
 say "8/10  Bucket CORS (gcloud, sign in as info@aimexstudio.co.za if asked)"
 BUCKET=$(cat .firebase-bucket)
-gcloud auth list --filter=status:ACTIVE --format="value(account)" | grep -q . || gcloud auth login
 gcloud storage buckets update "gs://$BUCKET" --cors-file=cors.json --project "$PROJECT"
 
 say "9/10  Checks, rules and deploy"
