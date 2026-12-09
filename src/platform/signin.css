@@ -1,0 +1,28 @@
+.signin {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--s-6);
+  background: var(--bg);
+}
+.signin__panel {
+  width: min(400px, 100%);
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-8);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sheet);
+  box-shadow: var(--shadow-2);
+}
+.signin__title {
+  font-size: var(--fs-23);
+  margin-top: var(--s-4);
+}
+.signin__text {
+  color: var(--text-2);
+}
+.signin__btn {
+  height: 44px;
+  margin-top: var(--s-2);
+}

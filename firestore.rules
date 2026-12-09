@@ -1,0 +1,38 @@
+rules_version = '2';
+
+// Aimex Design Tools. Only verified Google accounts on the studio domain can read or write.
+// The public viewer never touches Firestore: it reads a manifest from Storage.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isTeam() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.matches('^[^@]+@aimexstudio[.]co[.]za$');
+    }
+
+    match /flipbooks/{id} {
+      allow read: if isTeam();
+      allow create: if isTeam()
+        && request.resource.data.createdBy.uid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.status in ['live', 'unpublished']
+        && request.resource.data.pages is list
+        && request.resource.data.pages.size() <= 200;
+      allow update: if isTeam()
+        // Who made it and when never change.
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.status in ['live', 'unpublished'];
+      allow delete: if isTeam();
+    }
+
+    // Default deny for anything not matched above (new tools add their own blocks).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

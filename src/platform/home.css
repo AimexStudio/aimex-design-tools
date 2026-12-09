@@ -1,0 +1,118 @@
+.home__section {
+  margin-top: var(--s-8);
+}
+.home__h {
+  font-size: var(--fs-14);
+  letter-spacing: 0;
+  color: var(--text-2);
+  font-weight: 550;
+  margin-bottom: var(--s-3);
+}
+.home__tools {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.home__tool {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.home__tool:hover {
+  border-color: var(--border-strong);
+}
+.home__tool > svg:last-child {
+  transform: rotate(180deg);
+  color: var(--text-3);
+  transition:
+    transform var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+.home__tool:hover > svg:last-child {
+  transform: rotate(180deg) translateX(-3px);
+  color: var(--text);
+}
+.home__toolicon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-control);
+  background: var(--text);
+  color: var(--bg);
+  flex: none;
+}
+.home__tooltext {
+  display: grid;
+  flex: 1;
+}
+.home__toolname {
+  font-weight: 600;
+  font-size: var(--fs-16);
+}
+.home__toolsum {
+  color: var(--text-2);
+}
+.home__recent {
+  list-style: none;
+  padding: var(--s-2) 0;
+}
+.home__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-4);
+  color: var(--text);
+  text-decoration: none;
+  min-height: 52px;
+}
+.home__item:hover {
+  background: var(--surface-2);
+}
+.home__item img {
+  border-radius: 2px;
+  box-shadow: var(--shadow-1);
+  flex: none;
+}
+.home__itemtext {
+  display: grid;
+  flex: 1;
+  line-height: 1.35;
+}
+.home__itemtitle {
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home__itemmeta {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.home__itemtime {
+  font-size: var(--fs-13);
+  color: var(--text-3);
+  white-space: nowrap;
+  min-width: 110px;
+  text-align: right;
+}
+.home__empty {
+  padding: var(--s-6);
+  color: var(--text-2);
+}
+@media (max-width: 600px) {
+  .home__itemtime {
+    display: none;
+  }
+  .home__tool {
+    padding: var(--s-4);
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Aimex Design Tools",
+  "short_name": "Design Tools",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafc",
+  "theme_color": "#16171c",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

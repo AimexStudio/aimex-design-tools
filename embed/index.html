@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flipbook</title>
+    <!-- Embeds live on client sites; this domain shouldn't compete with them in search. -->
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main class="fbv" id="fbv" aria-live="polite">
+      <div class="fbv-state fbv-state--loading" role="status">
+        <span class="fbv-spinner"></span><span class="fbv-sr">Loading flipbook</span>
+      </div>
+    </main>
+    <noscript>This flipbook needs JavaScript.</noscript>
+    <script type="module" src="/src/viewer.ts"></script>
+  </body>
+</html>

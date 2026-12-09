@@ -1,0 +1,12 @@
+/* Before the app CSS loads: matches --bg in both themes, so there is no flash. */
+html {
+  background: #fafafc;
+}
+@media (prefers-color-scheme: dark) {
+  html {
+    background: #16171c;
+  }
+}
+.boot {
+  min-height: 100dvh;
+}

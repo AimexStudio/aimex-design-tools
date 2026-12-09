@@ -1,0 +1,11 @@
+{
+  "projects": { "default": "TODO-firebase-project-id" },
+  "targets": {
+    "TODO-firebase-project-id": {
+      "hosting": {
+        "app": ["TODO-app-site-id"],
+        "embed": ["TODO-embed-site-id"]
+      }
+    }
+  }
+}

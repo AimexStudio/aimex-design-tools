@@ -1,0 +1,13 @@
+[
+  {
+    "origin": [
+      "https://embed.aimexstudio.co.za",
+      "https://tools.aimexstudio.co.za",
+      "http://localhost:5173",
+      "http://localhost:5174"
+    ],
+    "method": ["GET", "HEAD"],
+    "responseHeader": ["Content-Type", "Cache-Control"],
+    "maxAgeSeconds": 3600
+  }
+]

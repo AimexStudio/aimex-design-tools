@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Firebase emulators",
+      "type": "shell",
+      "command": "npm run emulators",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev: platform",
+      "type": "shell",
+      "command": "npm run dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev: embed viewer",
+      "type": "shell",
+      "command": "npm run dev:embed",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev: everything",
+      "dependsOn": ["Firebase emulators", "Dev: platform", "Dev: embed viewer"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Check: typecheck + lint",
+      "type": "shell",
+      "command": "npm run typecheck && npm run lint",
+      "problemMatcher": ["$tsc"]
+    }
+  ]
+}
