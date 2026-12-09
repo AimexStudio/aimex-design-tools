@@ -86,22 +86,22 @@ export function Shell() {
 }
 
 export function Wordmark() {
+  const [logoMissing, setLogoMissing] = useState(false);
   return (
     <span className="wordmark">
-      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden>
-        <rect width="20" height="20" rx="5" fill="var(--text)" />
-        <path
-          d="M5.5 14.5 10 5l4.5 9.5M7.3 11h5.4"
-          stroke="var(--bg)"
-          strokeWidth="1.8"
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+      {logoMissing ? (
+        <span className="wordmark__text">AIMEX Studio</span>
+      ) : (
+        <img
+          src="/brand/aimex-logo.png"
+          alt="AIMEX Studio"
+          width={88}
+          height={31}
+          className="wordmark__logo"
+          onError={() => setLogoMissing(true)}
         />
-      </svg>
-      <span>
-        Aimex <span className="wordmark__light">Design Tools</span>
-      </span>
+      )}
+      <span className="wordmark__product">Design Tools</span>
     </span>
   );
 }

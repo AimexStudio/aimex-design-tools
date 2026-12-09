@@ -47,7 +47,7 @@ const MIN_W = 300; // below 2 x this the book shows one page at a time
 const BAR_H = 56;
 
 const root = document.getElementById('fbv')!;
-if (AUTO) document.body.classList.add('auto');
+document.body.classList.add(AUTO ? 'auto' : 'fill');
 
 const ICON = {
   prev: '<path d="M15 5l-7 7 7 7"/>',
@@ -221,7 +221,15 @@ function render(b: Manifest) {
       const portrait = w < MIN_W * 2;
       const natural = portrait ? w / ratio : w / 2 / ratio;
       const full = !!document.fullscreenElement;
-      const cap = AUTO && !full ? viewportH * 0.86 - BAR_H : window.innerHeight - BAR_H - 40;
+      // Fill mode (iframe, link, platform preview): the whole book and toolbar fit the window, no scrolling.
+      const stage = book.parentElement!;
+      const cs = getComputedStyle(stage);
+      const chrome =
+        BAR_H +
+        parseFloat(cs.paddingTop) +
+        parseFloat(cs.paddingBottom) +
+        (thumbs.hidden ? 0 : thumbs.offsetHeight);
+      const cap = AUTO && !full ? viewportH * 0.86 - BAR_H : window.innerHeight - chrome;
       book.style.height = `${Math.round(Math.max(220, Math.min(natural, cap)))}px`;
       pf?.update();
       reportHeight();
@@ -303,7 +311,7 @@ function render(b: Manifest) {
       if (act === 'grid') {
         thumbs.hidden = !thumbs.hidden;
         q('[data-act=grid]').setAttribute('aria-expanded', String(!thumbs.hidden));
-        reportHeight();
+        size();
       }
       if (act === 'full') {
         if (document.fullscreenElement) void document.exitFullscreen();

@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { env } from '@/lib/env';
 import { Button } from '@/components/Button';
-import { Icon } from '@/components/Icon';
 import { Wordmark } from './Shell';
 import './signin.css';
 
@@ -27,7 +26,6 @@ export function SignInPage() {
         </p>
         {error && (
           <div className="notice notice--danger" role="alert">
-            <Icon name="alert" />
             <span>{error}</span>
           </div>
         )}

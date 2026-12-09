@@ -29,27 +29,6 @@
 .home__tool:hover {
   border-color: var(--border-strong);
 }
-.home__tool > svg:last-child {
-  transform: rotate(180deg);
-  color: var(--text-3);
-  transition:
-    transform var(--dur-micro) var(--ease-out),
-    color var(--dur-micro) var(--ease-out);
-}
-.home__tool:hover > svg:last-child {
-  transform: rotate(180deg) translateX(-3px);
-  color: var(--text);
-}
-.home__toolicon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-control);
-  background: var(--text);
-  color: var(--bg);
-  flex: none;
-}
 .home__tooltext {
   display: grid;
   flex: 1;

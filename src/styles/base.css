@@ -1,4 +1,7 @@
-@import '@fontsource-variable/geist';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow/700.css';
 
 *,
 *::before,
@@ -16,7 +19,7 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font: 400 var(--fs-14) / var(--lh-body) var(--font-sans);
+  font: 400 var(--fs-15) / var(--lh-body) var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -26,7 +29,7 @@ h3 {
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-tight);
   text-wrap: balance;
-  font-weight: 600;
+  font-weight: 700;
 }
 p {
   text-wrap: pretty;

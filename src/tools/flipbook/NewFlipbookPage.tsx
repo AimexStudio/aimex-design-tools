@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type DragEvent, type FormEvent } from 'rea
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/Button';
 import { Field } from '@/components/Field';
-import { Icon } from '@/components/Icon';
 import { useToast } from '@/components/Toast';
 import { useUser } from '@/lib/auth';
 import { formatBytes } from '@/lib/format';
@@ -122,9 +121,6 @@ export default function NewFlipbookPage() {
             />
             {file ? (
               <div className="fb-file">
-                <span className="fb-file__icon">
-                  <Icon name="page" size={20} />
-                </span>
                 <div>
                   <p className="fb-file__name">{file.name}</p>
                   <p className="fb-file__meta num">{formatBytes(file.size)}</p>
@@ -135,9 +131,6 @@ export default function NewFlipbookPage() {
               </div>
             ) : (
               <>
-                <span className="fb-drop__icon">
-                  <Icon name="upload" size={22} />
-                </span>
                 <p className="fb-drop__title">Drop a PDF here</p>
                 <p className="fb-drop__hint" id="pdf-hint">
                   Up to 100 MB and 200 pages. Pages are rendered at print-sharp resolution.
@@ -178,7 +171,6 @@ export default function NewFlipbookPage() {
             </label>
             {error && (
               <div className="notice notice--danger" role="alert">
-                <Icon name="alert" />
                 {error}
               </div>
             )}
@@ -199,30 +191,22 @@ export default function NewFlipbookPage() {
 
 function Progress({ stage, file }: { stage: CreateStage | null; file: File | null }) {
   if (!stage) return null;
-  const steps = [
-    { key: 'rendering', label: 'Rendering pages' },
-    { key: 'uploading', label: 'Uploading' },
-    { key: 'publishing', label: 'Publishing' },
-  ] as const;
-  const idx = steps.findIndex((s) => s.key === stage.step);
+  const label = { rendering: 'Rendering pages', uploading: 'Uploading', publishing: 'Publishing' }[
+    stage.step
+  ];
   const pct =
     stage.step === 'publishing' ? 100 : stage.total ? Math.round((stage.done / stage.total) * 100) : 0;
   return (
     <div className="card fb-progress" role="status" aria-live="polite">
       <p className="fb-progress__file">{file?.name}</p>
-      <ol className="fb-steps">
-        {steps.map((s, i) => (
-          <li key={s.key} data-state={i < idx ? 'done' : i === idx ? 'active' : 'todo'}>
-            <span className="fb-steps__dot">{i < idx ? <Icon name="check" size={12} /> : i + 1}</span>
-            {s.label}
-            {i === idx && stage.step !== 'publishing' && (
-              <span className="fb-steps__count num">
-                {stage.done} / {stage.total}
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
+      <div className="fb-progress__row">
+        <span>{label}</span>
+        {stage.step !== 'publishing' && (
+          <span className="fb-muted num">
+            {stage.done} of {stage.total}
+          </span>
+        )}
+      </div>
       <div className="fb-bar" aria-hidden>
         <span style={{ transform: `scaleX(${pct / 100})` }} />
       </div>

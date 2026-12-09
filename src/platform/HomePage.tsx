@@ -1,32 +1,20 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '@/components/Icon';
-import { useUser } from '@/lib/auth';
 import { formatRelative } from '@/lib/format';
 import { useFlipbooks } from '@/tools/flipbook/useFlipbooks';
-import { StatusBadge } from '@/tools/flipbook/StatusBadge';
+import { StatusText } from '@/tools/flipbook/StatusText';
 import { tools } from './registry';
 import './home.css';
 
-function greeting() {
-  const h = new Date().getHours();
-  return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
-}
-
 export function HomePage() {
-  const user = useUser();
-  const first = (user.displayName ?? '').split(' ')[0];
   const recent = useFlipbooks(6);
 
   return (
     <div className="page">
       <div className="page__head">
         <div>
-          <h1 className="page__title">
-            {greeting()}
-            {first ? `, ${first}` : ''}
-          </h1>
+          <h1 className="page__title">Overview</h1>
           <p className="page__lede">
-            Studio tools for producing client deliverables. Pick a tool, or carry on with recent work.
+            Tools for producing client deliverables, and the work your team touched most recently.
           </p>
         </div>
       </div>
@@ -39,14 +27,10 @@ export function HomePage() {
           {tools.map((t) => (
             <li key={t.id}>
               <Link to={t.path} className="home__tool">
-                <span className="home__toolicon">
-                  <Icon name={t.icon} size={20} />
-                </span>
                 <span className="home__tooltext">
                   <span className="home__toolname">{t.name}</span>
                   <span className="home__toolsum">{t.summary}</span>
                 </span>
-                <Icon name="arrowLeft" />
               </Link>
             </li>
           ))}
@@ -89,7 +73,7 @@ export function HomePage() {
                       <span className="home__itemtitle">{b.title}</span>
                       <span className="home__itemmeta">{b.client || 'No client set'}</span>
                     </span>
-                    <StatusBadge status={b.status} />
+                    <StatusText status={b.status} />
                     <span className="home__itemtime">{formatRelative(b.updatedAt?.toDate())}</span>
                   </Link>
                 </li>

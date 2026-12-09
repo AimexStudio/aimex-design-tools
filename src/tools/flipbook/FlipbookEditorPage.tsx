@@ -11,7 +11,6 @@ import { deleteFlipbook, embedUrl, saveFlipbook, type FlipbookPatch } from './ap
 import { EmbedPanel } from './EmbedPanel';
 import { HotspotEditor, hotspotProblem, isValidUrl } from './HotspotEditor';
 import { PageSkeleton } from './PageSkeleton';
-import { StatusBadge } from './StatusBadge';
 import { useFlipbook } from './useFlipbooks';
 import type { Flipbook } from './types';
 import './flipbook.css';
@@ -37,7 +36,6 @@ export default function FlipbookEditorPage() {
     return (
       <div className="page">
         <div className="notice notice--danger" role="alert">
-          <Icon name="alert" />
           {state.error}
         </div>
       </div>
@@ -114,7 +112,7 @@ function Editor({ book }: { book: Flipbook }) {
       setBase(clean);
       setDraft(clean);
       setPreviewKey((k) => k + 1);
-      toast(book.status === 'live' ? 'Saved. Live embeds update within a minute.' : 'Saved');
+      toast(book.status === 'live' ? 'Saved. Embeds update within a minute.' : 'Saved');
     } catch (e) {
       console.error(e);
       toast('Could not save. Check your connection and try again.', 'error');
@@ -163,14 +161,29 @@ function Editor({ book }: { book: Flipbook }) {
       </nav>
       <div className="page__head">
         <div>
-          <div className="fb-titlerow">
-            <h1 className="page__title">{book.title}</h1>
-            <StatusBadge status={book.status} />
-          </div>
-          <p className="page__lede">
-            {book.client || 'No client set'} · <span className="num">{book.pageCount}</span> pages · created{' '}
-            {formatDate(book.createdAt?.toDate())} by {book.createdBy.name || book.createdBy.email}
-          </p>
+          <h1 className="page__title">{book.title}</h1>
+          <dl className="fb-meta">
+            <div>
+              <dt>Status</dt>
+              <dd className={book.status === 'live' ? undefined : 'fb-meta__off'}>
+                {book.status === 'live' ? 'Published' : 'Unpublished'}
+              </dd>
+            </div>
+            <div>
+              <dt>Client</dt>
+              <dd>{book.client || 'Not set'}</dd>
+            </div>
+            <div>
+              <dt>Pages</dt>
+              <dd className="num">{book.pageCount}</dd>
+            </div>
+            <div>
+              <dt>Created</dt>
+              <dd>
+                {formatDate(book.createdAt?.toDate())} by {book.createdBy.name || book.createdBy.email}
+              </dd>
+            </div>
+          </dl>
         </div>
         <div className="fb-actions">
           <a
@@ -200,9 +213,7 @@ function Editor({ book }: { book: Flipbook }) {
               </button>
               <button type="button" aria-pressed={tab === 'areas'} onClick={() => setTab('areas')}>
                 Clickable areas
-                {areaProblems > 0 && (
-                  <span className="badge badge--warning fb-inline-badge num">{areaProblems}</span>
-                )}
+                {areaProblems > 0 && <span className="fb-tabwarn num">({areaProblems} to fix)</span>}
               </button>
             </div>
             {tab === 'preview' && <span className="field__hint">Shows the published version</span>}
@@ -331,15 +342,15 @@ function Editor({ book }: { book: Flipbook }) {
 
       {dirty && (
         <div className="fb-savebar" role="region" aria-label="Unsaved changes">
-          <span>
-            Unsaved changes
+          <p>
+            You have unsaved changes.
             {areaProblems > 0 && (
               <span className="fb-savebar__warn">
                 {' '}
-                · {areaProblems} clickable {areaProblems === 1 ? 'area needs' : 'areas need'} fixing
+                Fix {areaProblems} clickable {areaProblems === 1 ? 'area' : 'areas'} before saving.
               </span>
             )}
-          </span>
+          </p>
           <div className="fb-actions">
             <Button variant="ghost" onClick={() => setDraft(base)} disabled={saving}>
               Discard

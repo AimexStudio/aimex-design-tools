@@ -1,39 +1,42 @@
 /*
   Aimex Design Tools: design tokens. The only place raw colour, size and motion values live.
-  Brand: no AIMEX brand file was found, so the accent ("signal") is a placeholder cobalt.
-  To rebrand, change --hue-brand and the --signal-* steps; every component follows.
-  Palettes are OKLCH so lightness steps are perceptually even. Neutrals are tinted toward the brand hue.
+  Brand (from aimexstudio.co.za): AIMEX orange #F55E27, logo red #E54019, navy #000321, light grey #DFDFDF,
+  typeface Barlow. #F55E27 is too light for white text (3.2:1), so buttons and links use --signal-600/700
+  (same hue, AA contrast) and the true brand orange is kept for the logo, focus rings and highlights.
+  Neutrals are tinted toward the brand navy.
 */
 :root {
-  --hue-brand: 264;
+  --hue-brand: 38.6;
+  --hue-neutral: 263.6;
 
-  /* Neutral 50–950, slight brand tint (chroma 0.006–0.016) */
-  --n-50: oklch(0.985 0.003 var(--hue-brand));
-  --n-100: oklch(0.967 0.005 var(--hue-brand));
-  --n-150: oklch(0.945 0.006 var(--hue-brand));
-  --n-200: oklch(0.912 0.008 var(--hue-brand));
-  --n-300: oklch(0.853 0.01 var(--hue-brand));
-  --n-400: oklch(0.708 0.012 var(--hue-brand));
-  --n-500: oklch(0.574 0.014 var(--hue-brand));
-  --n-600: oklch(0.476 0.015 var(--hue-brand));
-  --n-700: oklch(0.385 0.016 var(--hue-brand));
-  --n-800: oklch(0.274 0.014 var(--hue-brand));
-  --n-850: oklch(0.232 0.013 var(--hue-brand));
-  --n-900: oklch(0.205 0.012 var(--hue-brand));
-  --n-950: oklch(0.155 0.01 var(--hue-brand));
+  /* Neutral 50–950, tinted toward the brand navy; 950 is the navy itself */
+  --n-50: oklch(0.985 0.003 var(--hue-neutral));
+  --n-100: oklch(0.967 0.005 var(--hue-neutral));
+  --n-150: oklch(0.945 0.006 var(--hue-neutral));
+  --n-200: oklch(0.912 0.008 var(--hue-neutral));
+  --n-300: oklch(0.853 0.01 var(--hue-neutral));
+  --n-400: oklch(0.708 0.012 var(--hue-neutral));
+  --n-500: oklch(0.574 0.014 var(--hue-neutral));
+  --n-600: oklch(0.476 0.015 var(--hue-neutral));
+  --n-700: oklch(0.385 0.016 var(--hue-neutral));
+  --n-800: oklch(0.274 0.014 var(--hue-neutral));
+  --n-850: oklch(0.232 0.013 var(--hue-neutral));
+  --n-900: oklch(0.205 0.012 var(--hue-neutral));
+  --n-950: #000321;
 
-  /* Signal (accent) 50–950 */
+  /* Signal (accent) 50–950: AIMEX orange. 500 is the brand colour exactly. */
   --signal-50: oklch(0.97 0.02 var(--hue-brand));
-  --signal-100: oklch(0.94 0.04 var(--hue-brand));
-  --signal-200: oklch(0.88 0.08 var(--hue-brand));
-  --signal-300: oklch(0.8 0.12 var(--hue-brand));
-  --signal-400: oklch(0.7 0.17 var(--hue-brand));
-  --signal-500: oklch(0.6 0.2 var(--hue-brand));
-  --signal-600: oklch(0.52 0.2 var(--hue-brand));
-  --signal-700: oklch(0.45 0.18 var(--hue-brand));
-  --signal-800: oklch(0.38 0.14 var(--hue-brand));
-  --signal-900: oklch(0.31 0.1 var(--hue-brand));
-  --signal-950: oklch(0.23 0.07 var(--hue-brand));
+  --signal-100: oklch(0.94 0.045 var(--hue-brand));
+  --signal-200: oklch(0.88 0.09 var(--hue-brand));
+  --signal-300: oklch(0.81 0.13 var(--hue-brand));
+  --signal-400: oklch(0.74 0.17 var(--hue-brand));
+  --signal-500: #f55e27;
+  --signal-600: oklch(0.58 0.19 var(--hue-brand));
+  --signal-700: oklch(0.5 0.165 var(--hue-brand));
+  --signal-800: oklch(0.42 0.13 var(--hue-brand));
+  --signal-900: oklch(0.34 0.1 var(--hue-brand));
+  --signal-950: oklch(0.25 0.07 var(--hue-brand));
+  --brand-red: #e54019;
 
   /* Semantic */
   --green-600: oklch(0.52 0.13 150);
@@ -65,14 +68,16 @@
   --danger: var(--red-600);
   --danger-soft: var(--red-100);
   --focus: var(--signal-500);
-  --scrim: oklch(0.155 0.01 var(--hue-brand) / 0.55);
+  --surface-nav: var(--n-50);
+  --scrim: oklch(0.126 0.068 var(--hue-neutral) / 0.55);
 
   /* Type: Geist, scale 1.2 (app). Fluid only where it earns it. */
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --fs-12: 0.75rem;
   --fs-13: 0.8125rem;
   --fs-14: 0.875rem;
+  --fs-15: 0.9375rem;
   --fs-16: 1rem;
   --fs-19: 1.1875rem;
   --fs-23: 1.4375rem;
@@ -80,7 +85,7 @@
   --fs-34: clamp(1.75rem, 1.4rem + 1.4vw, 2.125rem);
   --lh-tight: 1.15;
   --lh-body: 1.55;
-  --tracking-tight: -0.02em;
+  --tracking-tight: -0.005em;
 
   /* Space: 4px grid */
   --s-1: 4px;
@@ -101,11 +106,11 @@
 
   /* Elevation: tight + ambient, tinted */
   --shadow-1:
-    0 1px 1px oklch(0.2 0.02 var(--hue-brand) / 0.05), 0 1px 3px oklch(0.2 0.02 var(--hue-brand) / 0.06);
+    0 1px 1px oklch(0.2 0.03 var(--hue-neutral) / 0.05), 0 1px 3px oklch(0.2 0.03 var(--hue-neutral) / 0.06);
   --shadow-2:
-    0 1px 2px oklch(0.2 0.02 var(--hue-brand) / 0.06), 0 6px 16px oklch(0.2 0.02 var(--hue-brand) / 0.08);
+    0 1px 2px oklch(0.2 0.03 var(--hue-neutral) / 0.06), 0 6px 16px oklch(0.2 0.03 var(--hue-neutral) / 0.08);
   --shadow-3:
-    0 2px 4px oklch(0.2 0.02 var(--hue-brand) / 0.08), 0 20px 48px oklch(0.2 0.02 var(--hue-brand) / 0.16);
+    0 2px 4px oklch(0.2 0.03 var(--hue-neutral) / 0.08), 0 20px 48px oklch(0.2 0.03 var(--hue-neutral) / 0.16);
 
   /* Motion */
   --dur-micro: 140ms;
@@ -122,33 +127,34 @@
   color-scheme: light;
 }
 
-/* Dark: designed, not inverted. Surfaces get lighter as they rise; shadows become borders. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: var(--n-950);
-    --surface: var(--n-900);
-    --surface-2: var(--n-850);
-    --surface-sunken: oklch(0.13 0.01 var(--hue-brand));
-    --border: var(--n-800);
-    --border-strong: var(--n-700);
-    --text: var(--n-50);
-    --text-2: var(--n-400);
-    --text-3: oklch(0.64 0.012 var(--hue-brand));
-    --accent: var(--signal-400);
-    --accent-hover: var(--signal-300);
-    --accent-soft: oklch(0.3 0.08 var(--hue-brand) / 0.5);
-    --accent-text: var(--signal-300);
-    --on-accent: var(--n-950);
-    --success: oklch(0.72 0.14 150);
-    --success-soft: oklch(0.3 0.06 150 / 0.5);
-    --warning: oklch(0.78 0.13 80);
-    --warning-soft: oklch(0.32 0.06 80 / 0.5);
-    --danger: oklch(0.7 0.17 27);
-    --danger-soft: oklch(0.3 0.08 27 / 0.5);
-    --scrim: oklch(0.08 0.01 var(--hue-brand) / 0.7);
-    --shadow-1: 0 0 0 1px var(--n-800);
-    --shadow-2: 0 0 0 1px var(--n-800), 0 8px 24px oklch(0 0 0 / 0.35);
-    --shadow-3: 0 0 0 1px var(--n-700), 0 24px 56px oklch(0 0 0 / 0.5);
-    color-scheme: dark;
-  }
+/*
+  Dark theme: designed, not inverted (surfaces get lighter as they rise; shadows become borders).
+  Off by default: the platform is light-only. To enable it later, set data-theme="dark" on <html>.
+*/
+:root[data-theme='dark'] {
+  --bg: var(--n-950);
+  --surface: var(--n-900);
+  --surface-2: var(--n-850);
+  --surface-sunken: oklch(0.13 0.01 var(--hue-brand));
+  --border: var(--n-800);
+  --border-strong: var(--n-700);
+  --text: var(--n-50);
+  --text-2: var(--n-400);
+  --text-3: oklch(0.64 0.012 var(--hue-brand));
+  --accent: var(--signal-400);
+  --accent-hover: var(--signal-300);
+  --accent-soft: oklch(0.3 0.08 var(--hue-brand) / 0.5);
+  --accent-text: var(--signal-300);
+  --on-accent: var(--n-950);
+  --success: oklch(0.72 0.14 150);
+  --success-soft: oklch(0.3 0.06 150 / 0.5);
+  --warning: oklch(0.78 0.13 80);
+  --warning-soft: oklch(0.32 0.06 80 / 0.5);
+  --danger: oklch(0.7 0.17 27);
+  --danger-soft: oklch(0.3 0.08 27 / 0.5);
+  --scrim: oklch(0.08 0.01 var(--hue-brand) / 0.7);
+  --shadow-1: 0 0 0 1px var(--n-800);
+  --shadow-2: 0 0 0 1px var(--n-800), 0 8px 24px oklch(0 0 0 / 0.35);
+  --shadow-3: 0 0 0 1px var(--n-700), 0 24px 56px oklch(0 0 0 / 0.5);
+  color-scheme: dark;
 }

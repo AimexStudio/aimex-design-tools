@@ -4,9 +4,10 @@ import { fileURLToPath, URL } from 'node:url';
 
 // Two builds from one repo:
 //   default mode -> dist/app   (the internal platform, tools.aimexstudio.co.za)
-//   --mode embed -> dist/embed (the public, frameable viewer, embed.aimexstudio.co.za)
+//   BUILD_TARGET=embed -> dist/embed (the public, frameable viewer, embed.aimexstudio.co.za)
+// The target is a flag, not a Vite mode, so both builds read the same .env / .env.production.
 export default defineConfig(({ mode }) => {
-  const isEmbed = mode === 'embed';
+  const isEmbed = process.env.BUILD_TARGET === 'embed' || mode === 'embed';
   return {
     root: isEmbed ? 'embed' : '.',
     envDir: fileURLToPath(new URL('.', import.meta.url)),
@@ -35,6 +36,22 @@ export default defineConfig(({ mode }) => {
               },
             },
           },
+    },
+    // Pre-bundle every dependency up front, so the first page load after install doesn't hit
+    // Vite's "504 Outdated Optimize Dep" re-optimisation.
+    optimizeDeps: {
+      include: isEmbed
+        ? ['page-flip/dist/js/page-flip.module.js']
+        : [
+            'react',
+            'react-dom/client',
+            'react-router-dom',
+            'firebase/app',
+            'firebase/auth',
+            'firebase/firestore',
+            'firebase/storage',
+            'pdfjs-dist',
+          ],
     },
     server: { port: isEmbed ? 5174 : 5173 },
   };

@@ -30,6 +30,9 @@ body {
 body.auto {
   height: auto;
 }
+body.fill {
+  overflow: hidden;
+}
 .fbv {
   display: flex;
   flex-direction: column;

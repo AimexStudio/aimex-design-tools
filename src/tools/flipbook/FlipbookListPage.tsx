@@ -4,9 +4,8 @@ import { ButtonLink } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { Icon } from '@/components/Icon';
 import { formatRelative } from '@/lib/format';
+import { StatusText } from './StatusText';
 import { useFlipbooks } from './useFlipbooks';
-import { StatusBadge } from './StatusBadge';
-import { BookArt } from './BookArt';
 import './flipbook.css';
 
 export default function FlipbookListPage() {
@@ -42,7 +41,6 @@ export default function FlipbookListPage() {
 
       {state.status === 'error' && (
         <div className="notice notice--danger" role="alert">
-          <Icon name="alert" />
           {state.error}
         </div>
       )}
@@ -52,7 +50,6 @@ export default function FlipbookListPage() {
       {state.status === 'ready' && !hasAny && (
         <div className="card">
           <EmptyState
-            art={<BookArt />}
             title="No flipbooks yet"
             text="Upload a brochure, catalogue or report as a PDF. It is converted in your browser and ready to embed in about a minute."
             action={
@@ -129,7 +126,7 @@ export default function FlipbookListPage() {
                       </td>
                       <td className="num">{b.pageCount}</td>
                       <td>
-                        <StatusBadge status={b.status} />
+                        <StatusText status={b.status} />
                       </td>
                       <td className="fb-col-owner">{b.createdBy.name || b.createdBy.email}</td>
                       <td className="fb-muted fb-col-updated">{formatRelative(b.updatedAt?.toDate())}</td>

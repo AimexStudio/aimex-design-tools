@@ -23,15 +23,27 @@
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: var(--s-2);
-  font-weight: 650;
-  font-size: var(--fs-14);
-  letter-spacing: -0.01em;
+  gap: var(--s-3);
   white-space: nowrap;
 }
-.wordmark__light {
-  color: var(--text-2);
-  font-weight: 500;
+.wordmark__logo {
+  display: block;
+  width: auto;
+  height: 31px;
+}
+.wordmark__text {
+  font-weight: 700;
+  font-size: var(--fs-16);
+  color: var(--brand-red);
+  letter-spacing: 0.02em;
+}
+.wordmark__product {
+  padding-left: var(--s-3);
+  border-left: 1px solid var(--border-strong);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.1;
 }
 .shell__nav {
   display: grid;
@@ -66,7 +78,7 @@
 .shell__link.active {
   background: var(--surface-2);
   color: var(--text);
-  box-shadow: inset 2px 0 0 var(--accent);
+  font-weight: 600;
 }
 .shell__user {
   display: flex;
@@ -86,8 +98,8 @@
 .shell__avatar--initials {
   display: grid;
   place-items: center;
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--surface-2);
+  color: var(--text-2);
   font-size: var(--fs-12);
   font-weight: 600;
 }

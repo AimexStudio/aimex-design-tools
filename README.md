@@ -84,9 +84,17 @@ npm run dev:embed
 4. Build with the shared components and tokens only: no raw hex values or one-off sizes in tool code.
 5. If the tool embeds anything new or calls a new service, add its domain to the CSP in `firebase.json`.
 
-## Rebranding
+## Branding
 
-All colours, type, spacing, radii, shadows and motion live in `src/styles/tokens.css`. The accent is a placeholder cobalt (`--hue-brand: 264`) because no AIMEX brand file was found; change `--hue-brand` and the `--signal-*` steps to the brand colour and the whole UI follows, in light and dark mode. The wordmark is in `src/platform/Shell.tsx` (`Wordmark`) and `public/favicon.svg`.
+Brand values come from aimexstudio.co.za: AIMEX orange `#F55E27`, logo red `#E54019`, navy `#000321`, and the Barlow typeface (self-hosted through `@fontsource/barlow`). They all live in `src/styles/tokens.css`. The brand orange is too light for white text, so buttons and links use a deeper step of the same hue (`--signal-600`, 4.9:1 on white).
+
+The logo files are generated from the live site. Run this once after cloning, then commit the files it writes:
+
+```bash
+npm run brand:assets
+```
+
+It downloads the logo, trims it, and writes `public/brand/aimex-logo.png`, `public/brand/aimex-mark.png` (the A mark, used as the app icon) and `public/favicon.png`. Until it has run, the sidebar shows "AIMEX Studio" as text and the favicon falls back to `public/favicon.svg`.
 
 ## Using a flipbook on a client site
 

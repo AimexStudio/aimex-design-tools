@@ -165,11 +165,11 @@ export function HotspotEditor({ pages, pageWidth, pageHeight, popupUrl, onChange
               loading="lazy"
             />
             <span className="num">{i + 1}</span>
-            {p.hotspots.length > 0 && (
-              <span className="hs__dot num" aria-label={`${p.hotspots.length} clickable areas`}>
-                {p.hotspots.length}
-              </span>
-            )}
+            <span className="hs__count num">
+              {p.hotspots.length > 0
+                ? `${p.hotspots.length} ${p.hotspots.length === 1 ? 'area' : 'areas'}`
+                : ''}
+            </span>
           </button>
         ))}
       </div>
@@ -229,12 +229,12 @@ export function HotspotEditor({ pages, pageWidth, pageHeight, popupUrl, onChange
             />
           ) : (
             <div className="fb-stack">
-              <h3 className="hs__heading">
-                Page {index + 1}{' '}
-                <span className="fb-muted">
-                  · {page.hotspots.length} clickable {page.hotspots.length === 1 ? 'area' : 'areas'}
-                </span>
-              </h3>
+              <div>
+                <h3 className="hs__heading">Page {index + 1}</h3>
+                <p className="fb-muted">
+                  {page.hotspots.length} clickable {page.hotspots.length === 1 ? 'area' : 'areas'}
+                </p>
+              </div>
               {page.hotspots.length === 0 ? (
                 <p className="fb-muted">
                   No clickable areas on this page. Draw one over a button, product or link in the PDF.
@@ -247,7 +247,7 @@ export function HotspotEditor({ pages, pageWidth, pageHeight, popupUrl, onChange
                         <Icon name={h.type === 'link' ? 'link' : h.type === 'page' ? 'page' : 'form'} />
                         <span>{h.label || describe(h)}</span>
                         {hotspotProblem(h, pages.length, popupUrl) && (
-                          <span className="badge badge--warning">Fix</span>
+                          <span className="hs__warn">Needs fixing</span>
                         )}
                       </button>
                     </li>
